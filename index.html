@@ -1,35 +1,114 @@
+<!-- This tells the browser that the file is an HTML document -->
 <!DOCTYPE html>
+
+<!-- The <html> tag is the main container for the whole page -->
 <html lang="en">
 <head>
+  <link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+  rel="stylesheet">
+  <!-- These characters tell the browser how to read the text -->
   <meta charset="UTF-8" />
+
+  <!-- This helps the page work well on phones and tablets -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- The title appears in the browser tab -->
   <title>Intel: Sustainability Through the Ages</title>
+
+  <!-- This connects the HTML page to the CSS file that controls the look -->
   <link rel="stylesheet" href="style.css" />
 </head>
+<!-- Everything visible on the page goes inside the <body> -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const translations = {
+  en: {
+    title: "Sustainability Through the Ages",
+    hero: "Explore Intel's journey through time, discovering how our commitment to innovation has shaped a more sustainable future."
+  },
+  es: {
+    title: "La Sostenibilidad a Través del Tiempo",
+    hero: "Explora el recorrido de Intel a través del tiempo y descubre cómo nuestro compromiso con la innovación ha dado forma a un futuro más sostenible."
+  },
+
+  fr: {
+    title: "La Durabilité à Travers les Âges",
+    hero: "Découvrez le parcours d'Intel à travers le temps et comment notre engagement envers l'innovation a contribué à un avenir plus durable."
+  }
+};
+function changeLanguage(language) {
+  document.getElementById("mainTitle").textContent =
+    translations[language].title;
+  document.getElementById("heroText").textContent =
+    translations[language].hero;
+}
+</script>
+
 <body>
 
-  <!-- Header / Hero Section -->
-  <header>
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-      <div class="nav-container">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#articles" class="nav-link">Articles</a>
-        <a href="#contacts" class="nav-link">Contacts</a>
-      </div>
-    </nav>
 
+    <!-- Navigation Bar -->
+    <!-- This is the menu at the top that links to different sections -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      Intel Sustainability
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div
+      class="collapse navbar-collapse"
+      id="navbarContent">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#home">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#articles">Articles</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contacts">Contacts</a>
+        </li>
+      </ul>
+      <!-- Language Dropdown -->
+      <div class="dropdown">
+        <button
+          class="btn btn-outline-light dropdown-toggle"
+          data-bs-toggle="dropdown">
+          Language
+        </button>
+       <ul class="dropdown-menu">
+  <li><a class="dropdown-item" href="#" onclick="changeLanguage('en')">English</a></li>
+  <li><a class="dropdown-item" href="#" onclick="changeLanguage('es')">Español</a></li>
+  <li><a class="dropdown-item" href="#" onclick="changeLanguage('fr')">Français</a></li>
+</ul>
+      </div>
+    </div>
+  </div>
+</nav>
+   <header>
+    <!-- This holds the logo and welcome text -->
     <div class="header-content" id="home">
+      <!-- The image shows the Intel logo -->
       <img src="img/intel-header-logo.svg" alt="Intel Logo" />
-      <h1>Sustainability Through the Ages</h1>
-      <p>Explore Intel's journey through time, discovering how our commitment to innovation has shaped a more sustainable future for technology and our planet.</p>
+      <h1 id="mainTitle">Sustainability Through the Ages</h1>
+      <p id="heroText">
+        Explore Intel's journey through time, discovering how our commitment to innovation has shaped a more sustainable future.</p>
     </div>
   </header>
 
   <!-- Timeline Section -->
+  <!-- This section shows the history of Intel in a timeline format -->
   <section class="timeline-section">
     <div class="timeline-container">
-      <!-- Central timeline line -->
+      <!-- This line is the main guide line running through the timeline -->
       <div class="timeline-line"></div>
 
       <!-- Timeline Card 1: 1968 - Above -->
@@ -123,7 +202,6 @@
           <p class="description">The company achieves 99% renewable electricity usage worldwide, helping to drastically lower carbon emissions and driving progress toward Intel's long-term sustainability goals.</p>
         </div>
       </div>
-
       <!-- Timeline Card 9: 2024 - Above -->
       <div class="timeline-card timeline-top">
         <div class="connector-line"></div>
@@ -138,74 +216,137 @@
     </div>
   </section>
 
-  <div class="scroll-indicator">
-    <p>← Scroll to view timeline | Hover over cards to learn more →</p>
-  </div>
-
   <!-- Articles Section -->
+  <!-- This section gives readers links to helpful sustainability articles -->
+  <!-- This part lists articles and resources that relate to the topic -->
   <section class="content-section" id="articles">
     <div class="section-container">
       <h2 class="section-title">Articles & Resources</h2>
       <p class="section-intro">Explore Intel's commitment to sustainability and industry leadership through these key resources and articles.</p>
-      
-      <div class="articles-grid">
+
+      <!-- This grid holds multiple article cards -->
+      <div class="row g-4">
         <!-- Article 1 -->
-        <article class="article-card">
-          <h3>Intel's Sustainability Report 2023</h3>
-          <p><strong>Source:</strong> Intel Corporate Responsibility</p>
-          <p>Intel's comprehensive annual sustainability report detailing progress on environmental goals, renewable energy initiatives, waste reduction, and water stewardship programs across global operations.</p>
-          <a href="https://www.intel.com/content/dam/www/central-libraries/us/en/documents/corporate-responsibility/intel-2023-csr-report.pdf" target="_blank" class="article-link">Read Report →</a>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="article-card h-100">
+            <h3>Intel's Sustainability Report 2023</h3>
+            <p><strong>Source:</strong> Intel Corporate Responsibility</p>
+            <p>
+              Intel's comprehensive annual sustainability report detailing progress on environmental goals,
+              renewable energy initiatives, waste reduction, and water stewardship programs across global operations.
+            </p>
+          <a
+            href="https://www.intel.com/content/dam/www/central-libraries/us/en/documents/corporate-responsibility/intel-2023-csr-report.pdf"
+            target="_blank"
+            class="btn btn-primary mt-auto">
+            Learn More
+         </a>
         </article>
+      </div>
 
         <!-- Article 2 -->
-        <article class="article-card">
-          <h3>Net-Zero by 2040 Commitment</h3>
-          <p><strong>Source:</strong> Intel Environmental Strategy</p>
-          <p>Learn how Intel pledged to achieve net-zero greenhouse gas emissions (Scope 1 and 2) by 2040, backed by significant investments in renewable energy, energy-efficient manufacturing, and chemical abatement technologies.</p>
-          <a href="https://www.intel.com/content/www/en/en/corporate-responsibility/sustainability.html" target="_blank" class="article-link">Learn More →</a>
-        </article>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="article-card h-100">
+            <h3>Net-Zero by 2040 Commitment</h3>
+            <p><strong>Source:</strong> Intel Environmental Strategy</p>
+            <p>
+              Learn how Intel pledged to achieve net-zero greenhouse gas emissions (Scope 1 and 2) by 2040, backed by significant investments in renewable energy, energy-efficient manufacturing, and chemical abatement technologies.
+            </p>
+            <a
+              href="https://www.intel.com/content/www/en/en/corporate-responsibility/sustainability.html"
+              target="_blank"
+              class="btn btn-primary mt-auto">
+              Learn More
+            </a>
+          </article>
+        </div>
 
         <!-- Article 3 -->
-        <article class="article-card">
-          <h3>RISE Strategy: Responsible Innovation</h3>
-          <p><strong>Source:</strong> Intel Corporate Responsibility</p>
-          <p>Intel's RISE (Responsible, Inclusive, Sustainable, Enabling) strategy launched in 2020 aims to drive industry-wide progress on climate action, water stewardship, waste reduction, and sustainable manufacturing practices.</p>
-          <a href="https://www.intel.com/content/www/en/en/corporate-responsibility.html" target="_blank" class="article-link">Explore Strategy →</a>
-        </article>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="article-card h-100">
+            <h3>RISE Strategy: Responsible Innovation</h3>
+            <p><strong>Source:</strong> Intel Corporate Responsibility</p>
+            <p>Intel's RISE (Responsible, Inclusive, Sustainable, Enabling) strategy launched in 2020 aims to drive industry-wide progress on climate action, water stewardship, waste reduction, and sustainable manufacturing practices.</p>
+            <a href="https://www.intel.com/content/www/en/en/corporate-responsibility.html" target="_blank" class="btn btn-primary mt-auto">Explore Strategy →</a>
+          </article>
+        </div>
 
         <!-- Article 4 -->
-        <article class="article-card">
-          <h3>99% Renewable Electricity Achievement</h3>
-          <p><strong>Source:</strong> Intel Energy Initiatives</p>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="article-card h-100">
+            <h3>99% Renewable Electricity Achievement</h3>
+            <p><strong>Source:</strong> Intel Energy Initiatives</p>
           <p>In 2023, Intel achieved 99% renewable electricity usage worldwide, a major milestone in reducing carbon emissions and advancing progress toward long-term sustainability goals across manufacturing facilities.</p>
-          <a href="https://www.intel.com/content/www/en/en/corporate-responsibility/sustainability.html" target="_blank" class="article-link">View Details →</a>
+          <a href="https://www.intel.com/content/www/en/en/corporate-responsibility/sustainability.html" target="_blank" class="btn btn-primary mt-auto">View Details →</a>
         </article>
-
+      </div>
         <!-- Article 5 -->
-        <article class="article-card">
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="article-card h-100">
           <h3>Semiconductor Manufacturing Sustainability</h3>
           <p><strong>Source:</strong> Intel Manufacturing Leadership</p>
           <p>Discover how Intel is revolutionizing semiconductor manufacturing with sustainable practices, including chemical abatement, water recycling, and energy-efficient production processes that set industry standards.</p>
-          <a href="https://www.intel.com/content/dam/www/central-libraries/us/en/documents/corporate-responsibility/intel-2023-csr-report.pdf" target="_blank" class="article-link">Read More →</a>
+          <a href="https://www.intel.com/content/dam/www/central-libraries/us/en/documents/corporate-responsibility/intel-2023-csr-report.pdf" target="_blank" class="btn btn-primary mt-auto">Read More →</a>
         </article>
-
+        </div>
         <!-- Article 6 -->
-        <article class="article-card">
-          <h3>Sustainability Summit 2024</h3>
-          <p><strong>Source:</strong> Intel Events</p>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="article-card h-100">
+            <h3>Sustainability Summit 2024</h3>
+              <p><strong>Source:</strong> Intel Events</p>
           <p>Intel's first-ever Sustainability Summit brings together suppliers, government officials, and industry leaders to collaborate on next-generation sustainable semiconductor manufacturing and drive collective progress on climate action.</p>
-          <a href="https://www.intel.com/content/www/en/en/corporate-responsibility.html" target="_blank" class="article-link">Learn About Event →</a>
+          <a href="https://www.intel.com/content/www/en/en/corporate-responsibility.html" target="_blank" class="btn btn-primary mt-auto">Learn About Event →</a>
         </article>
       </div>
     </div>
   </section>
+<!-- Newsletter Subscription Section  -->
+<section class="container py-5">
+  <div class="card shadow-lg border-0 p-5 text-center">
 
+    <h2 class="mb-3 text-primary">
+      Subscribe to Intel Sustainability Updates
+    </h2>
+
+    <p class="mb-4">
+      Stay informed about Intel's sustainability goals,
+      environmental initiatives, and latest innovations.
+    </p>
+
+    <form class="row g-3 justify-content-center">
+
+      <div class="col-md-6">
+        <input
+          type="email"
+          class="form-control form-control-lg"
+          placeholder="Enter your email address"
+          required>
+      </div>
+
+      <div class="col-auto">
+        <button
+          type="submit"
+          class="btn btn-primary btn-lg">
+          Subscribe
+        </button>
+      </div>
+
+    </form>
+
+    <small class="text-muted mt-3 d-block">
+      We respect your privacy and will never share your information.
+    </small>
+
+  </div>
+</section>
   <!-- Contacts Section -->
+  <!-- This section gives contact information for different teams at Intel -->
   <section class="content-section" id="contacts">
     <div class="section-container">
       <h2 class="section-title">Contact Intel</h2>
       <p class="section-intro">Get in touch with Intel for inquiries about sustainability initiatives, partnerships, or corporate information.</p>
-      
+
+      <!-- This grid shows several contact cards -->
       <div class="contacts-grid">
         <!-- Contact 1 -->
         <div class="contact-card">
@@ -266,4 +407,41 @@
   </section>
 
 </body>
+<!-- Footer -->
+ <footer class="bg-dark text-white py-4 mt-5">
+
+  <div class="container text-center">
+
+    <p class="mb-2">
+      © 2025 Intel Sustainability Through the Ages.
+      All Rights Reserved.
+    </p>
+
+    <div class="mb-2">
+
+      <a href="#" class="text-white text-decoration-none mx-3">
+        Privacy Policy
+      </a>
+
+      <a href="#" class="text-white text-decoration-none mx-3">
+        Terms of Use
+      </a>
+
+      <a href="#contacts" class="text-white text-decoration-none mx-3">
+        Contact
+      </a>
+    </div>
+    <small class="text-secondary">
+      Educational project inspired by Intel sustainability initiatives.
+    </small>
+  </div>
+</footer>
+<a
+  href="..."
+  target="_blank"
+  rel="noopener noreferrer"
+  class="btn btn-primary mt-auto"
+  aria-label="Read Intel Sustainability Report 2023">
+  Learn More
+</a>
 </html>
